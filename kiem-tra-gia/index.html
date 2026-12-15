@@ -3,104 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#b1b3e2">
+<meta name="theme-color" content="#1b2063">
 <meta name="robots" content="noindex">
-<title>Kiểm tra giá thực trả giữa các seller | CRMAI</title>
+<title>Tra giá thực trả giữa các seller | CRMAI</title>
 <meta name="description" content="Công cụ thử: nhập giá niêm yết và voucher của từng seller trên sàn, xem giá thực trả xếp từ thấp đến cao và lưu lịch sử giá theo ngày trên máy của bạn.">
 <style>
   :root {
     --navy: #212a51;
     --tim: #443cba;
     --tim-nhat: #e9def6;
-    --nen-tim: linear-gradient(180deg, #a5c1e9 0%, #b1b3e2 55%, #c4afdd 100%);
-    --vien: rgba(32, 41, 81, .2);
+    --nen: linear-gradient(165deg, #141a4a 0%, #25237c 48%, #3a35b0 100%);
+    --vien: rgba(33, 42, 81, .22);
     --phu: #2f3764;
+    --sang: #f4f2ff;
+    --sang-phu: #d6d3fa;
+    --the-nen: rgba(255, 255, 255, .96);
     --giam: #1d6b3a;
     --tang: #a0301f;
   }
   * { box-sizing: border-box; }
+  html { background-color: #25237c; }
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #b1b3e2;
-    background-image: var(--nen-tim);
-    color: var(--navy);
+    background-color: #25237c;
+    background-image: var(--nen);
+    color: var(--sang);
     font: 16px/1.55 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   }
-  a { color: var(--tim); }
-  h1, h2, p { margin: 0; }
-  h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
-  h2 { font-size: 23px; line-height: 1.25; }
-  .khung { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  a { color: #fff; }
+  h1, h2, h3, p, dl, ol { margin: 0; }
+  h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+  h2 { font-size: 22px; line-height: 1.25; }
+  .khung { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .an { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  header .khung { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
-  .hieu { font-size: 24px; font-weight: 800; text-decoration: none; color: var(--navy); }
-  .hieu span { color: var(--tim); }
-  nav a { color: var(--navy); text-decoration: none; font-size: 15px; }
-  nav a:hover { color: var(--tim); text-decoration: underline; }
+  header .khung { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 6px; }
+  .hieu { font-size: 24px; font-weight: 800; text-decoration: none; color: #fff; }
+  .hieu span { color: #b6a9ff; }
+  nav a { color: var(--sang); text-decoration: none; font-size: 15px; }
+  nav a:hover { text-decoration: underline; }
 
-  .dan { margin-top: 12px; color: var(--phu); max-width: 46em; font-size: 17px; }
-  .luu-y { margin-top: 18px; padding: 14px 18px; background: rgba(255, 255, 255, .72); border: 1px solid var(--vien); border-radius: 12px; font-size: 15px; color: var(--phu); }
+  /* Phần đầu: một ô nhập lớn là trung tâm */
+  .dau-trang { padding-top: 28px; text-align: center; }
+  .dan { margin: 14px auto 0; max-width: 40em; font-size: 18px; color: var(--sang-phu); }
+  .o-lon { display: flex; gap: 10px; max-width: 760px; margin: 28px auto 0; text-align: left; flex-wrap: wrap; }
+  .o-lon input { flex: 1 1 320px; min-height: 64px; padding: 12px 20px; font-size: 20px; border-radius: 16px; border: 2px solid transparent; box-shadow: 0 10px 30px rgba(8, 10, 50, .35); }
+  .o-lon button { min-height: 64px; padding: 12px 26px; font-size: 18px; border-radius: 16px; background: #fff; color: #25237c; border-color: #fff; box-shadow: 0 10px 30px rgba(8, 10, 50, .35); }
+  .o-lon button:hover { background: #ece8ff; }
+  .tuy-chon { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: center; margin-top: 16px; }
+  .vien-sang { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; background: rgba(255, 255, 255, .1); font-size: 15px; font-weight: 600; color: #fff; }
+  .vien-sang input[type="number"] { width: 84px; min-height: 36px; padding: 4px 8px; text-align: center; }
+  .vien-sang input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; accent-color: #6a5cff; }
+  .goi-y { margin-top: 12px; font-size: 14px; color: var(--sang-phu); }
+  .buoc { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--sang); }
+  .buoc li { display: flex; align-items: center; gap: 8px; }
+  .buoc b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #25237c; font-size: 14px; }
+
+  .luu-y { margin: 30px auto 0; max-width: 860px; padding: 14px 18px; background: var(--the-nen); border: 1px solid var(--vien); border-radius: 12px; font-size: 15px; color: var(--phu); text-align: left; }
   .luu-y p + p { margin-top: 6px; }
-  .khoi { margin-top: 34px; }
-  .khoi > p { margin-top: 6px; color: var(--phu); }
 
-  .hang { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin-top: 14px; }
-  .truong { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; min-width: 0; }
+  /* Hai cột: nhập bên trái, kết quả bên phải */
+  .bo-cuc { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 34px; }
+  .khoi > p { margin-top: 6px; color: var(--sang-phu); }
+  .khoi h2 { color: #fff; }
+
   input, select { font: inherit; font-weight: 400; width: 100%; min-height: 40px; padding: 7px 10px; border: 1px solid var(--vien); border-radius: 8px; background: #fff; color: var(--navy); }
   input:disabled, select:disabled { background: #eceaf6; color: #6b7090; }
-  input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+  input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; box-shadow: 0 0 0 6px #fff; }
+  .truong { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; min-width: 0; }
+  .hang { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin-top: 14px; }
   .rong { flex: 1 1 260px; }
-  .vua { flex: 0 1 150px; }
-  .vua input[type="checkbox"] { width: auto; min-height: 0; }
-  .tich { flex-direction: row; align-items: center; gap: 8px; min-height: 40px; font-weight: 600; }
-  .tich input { width: 20px; height: 20px; min-height: 0; }
 
-  button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 2px solid var(--tim); background: rgba(255, 255, 255, .85); color: var(--tim); cursor: pointer; }
+  button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 2px solid var(--tim); background: rgba(255, 255, 255, .92); color: var(--tim); cursor: pointer; }
   button:hover { background: #fff; }
   button.chinh { background: var(--tim); color: #fff; }
   button.chinh:hover { background: #3a33a8; }
   button.nho { padding: 6px 12px; font-size: 14px; }
   .nut { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
-  .the { margin-top: 14px; padding: 16px; background: rgba(255, 255, 255, .78); border: 1px solid var(--vien); border-radius: 14px; }
+  .the { margin-top: 14px; padding: 16px; background: var(--the-nen); color: var(--navy); border: 1px solid var(--vien); border-radius: 16px; }
   .the-dau { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .the-dau h3 { margin: 0; font-size: 17px; }
-  .luoi { display: grid; grid-template-columns: 1fr 1.3fr 1fr 1.7fr; gap: 12px; margin-top: 10px; }
-  .ba-cot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
-  fieldset.voucher { display: grid; gap: 8px; margin: 0; padding: 8px 12px 12px; min-width: 0; border: 1px solid var(--vien); border-radius: 10px; background: rgba(255, 255, 255, .6); }
+  .luoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+  details.vc { margin-top: 12px; padding: 0; background: transparent; border: 0; border-radius: 0; }
+  details.vc > summary { display: inline-block; padding: 7px 14px; border: 1px solid var(--vien); border-radius: 999px; background: var(--tim-nhat); color: var(--navy); font-size: 14px; }
+  .ba-cot { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+  fieldset.voucher { display: grid; gap: 8px; margin: 0; padding: 8px 12px 12px; min-width: 0; border: 1px solid var(--vien); border-radius: 10px; background: #faf9ff; }
   fieldset.voucher legend { padding: 0 6px; font-weight: 700; font-size: 15px; }
   .hai { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-  .cuon { margin-top: 14px; overflow-x: auto; background: #fff; border: 1px solid var(--vien); border-radius: 12px; }
+  /* Bảng kết quả: thẻ xếp hạng */
+  .cot-kq { position: sticky; top: 12px; display: flex; max-height: calc(100vh - 24px); border-radius: 18px; }
+  .bang-kq { display: flex; flex-direction: column; width: 100%; min-height: 0; padding: 18px; background: var(--the-nen); color: var(--navy); border-radius: 18px; box-shadow: 0 14px 40px rgba(8, 10, 50, .35); }
+  #ket-qua { min-height: 0; margin: 0 -6px; padding: 0 6px 6px; overflow-y: auto; }
+  .bang-kq h2 { color: var(--navy); }
+  .kq { margin-top: 12px; padding: 14px 16px; background: #f4f1ff; border: 1px solid var(--vien); border-radius: 14px; }
+  .kq-re { background: #fff; border: 2px solid var(--tim); box-shadow: 0 6px 18px rgba(68, 60, 186, .2); }
+  .kq-dau { display: flex; align-items: center; gap: 10px; }
+  .hang-so { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #5d5f8f; color: #fff; font-weight: 800; }
+  .kq-re .hang-so { background: var(--tim); }
+  .kq-ten { font-weight: 700; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+  .kq-san { font-size: 13px; color: var(--phu); }
+  .nhan { margin-left: auto; padding: 3px 12px; border-radius: 999px; background: var(--giam); color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .kq-gia { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 10px; }
+  .kq-gia-so { font-size: 30px; font-weight: 800; line-height: 1.1; color: var(--navy); }
+  .kq-re .kq-gia-so { color: var(--tim); }
+  .kq-chenh { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--phu); }
+  .kq dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--vien); font-size: 14px; }
+  .kq dt { color: var(--phu); }
+  .kq dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+  .kq-chan { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 10px; font-size: 13px; color: var(--phu); }
+  .kq-chan a { color: var(--tim); font-weight: 600; }
+  .kq-trong { margin-top: 12px; padding: 16px; border: 1px dashed var(--vien); border-radius: 14px; color: var(--phu); }
+  .phu { font-size: 12px; font-weight: 400; color: var(--phu); }
+  .ket-luan { margin-top: 14px; font-weight: 600; }
+  .thong-bao { margin-top: 12px; min-height: 1.5em; font-weight: 600; color: var(--tim); }
+  .canh-bao { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #fff3d6; border: 1px solid #d9b44a; color: #5a4300; font-size: 14px; }
+  .canh-bao[hidden] { display: none; }
+
+  /* Lịch sử */
+  .khoi-ls { margin-top: 40px; }
+  .cuon { margin-top: 14px; overflow-x: auto; background: #fff; color: var(--navy); border: 1px solid var(--vien); border-radius: 12px; }
   table { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px; }
   th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--vien); }
   th { background: var(--tim-nhat); white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
   .so { text-align: right; white-space: nowrap; }
-  tr.re td { background: #efeaff; font-weight: 600; }
-  .phu { font-size: 12px; font-weight: 400; color: var(--phu); }
   .giam { color: var(--giam); font-weight: 600; }
   .tang { color: var(--tang); font-weight: 600; }
   .trong { padding: 18px 12px; color: var(--phu); }
-  .ket-luan { margin-top: 14px; font-weight: 600; }
-  .thong-bao { margin-top: 12px; min-height: 1.5em; font-weight: 600; color: var(--tim); }
-  .canh-bao { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #fff3d6; border: 1px solid #d9b44a; color: #5a4300; font-size: 14px; }
-  .canh-bao[hidden] { display: none; }
-  details { margin-top: 24px; padding: 12px 16px; background: rgba(255, 255, 255, .72); border: 1px solid var(--vien); border-radius: 12px; }
-  summary { cursor: pointer; font-weight: 700; }
-  details ul { margin: 10px 0 0; padding-left: 20px; }
-  details li { margin: 6px 0; color: var(--phu); }
-  footer .khung { padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: var(--phu); }
+  .cuon a { color: var(--tim); }
 
+  details.cach { margin-top: 32px; padding: 12px 16px; background: var(--the-nen); color: var(--navy); border: 1px solid var(--vien); border-radius: 12px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details.cach ul { margin: 10px 0 0; padding-left: 20px; }
+  details.cach li { margin: 6px 0; color: var(--phu); }
+  footer .khung { padding-top: 32px; padding-bottom: 32px; font-size: 14px; color: var(--sang-phu); }
+
+  @media (max-width: 1000px) {
+    .bo-cuc { grid-template-columns: 1fr; }
+    .cot-kq { position: static; max-height: none; }
+    #ket-qua { overflow: visible; }
+  }
   @media (max-width: 800px) {
     .khung { padding-left: 16px; padding-right: 16px; }
-    .luoi { grid-template-columns: 1fr 1fr; }
-    .ba-cot { grid-template-columns: 1fr; }
+    .dan { font-size: 16px; }
   }
   @media (max-width: 480px) {
     .luoi { grid-template-columns: 1fr; }
-    .vua { flex-basis: 100%; }
+    .o-lon input, .o-lon button { flex-basis: 100%; }
+    .kq-gia-so { font-size: 26px; }
   }
 </style>
 </head>
@@ -114,67 +167,71 @@
 </header>
 
 <main class="khung">
-  <h1>Kiểm tra giá thực trả giữa các seller</h1>
-  <p class="dan">Nhập giá niêm yết và voucher bạn thấy trên trang sản phẩm ở Shopee, TikTok Shop, Lazada, Tiki. Công cụ tính giá thực trả, xếp từ thấp đến cao và lưu lịch sử giá theo ngày để bạn xem giá tăng hay giảm.</p>
-  <div class="luu-y">
-    <p><strong>Bản thử.</strong> Công cụ không tự lấy giá từ sàn, bạn nhập số đang thấy trên trang. Công cụ độc lập, không thuộc các sàn.</p>
-    <p>Giá, voucher và lịch sử bạn nhập chỉ nằm trong trình duyệt trên máy này, không gửi lên máy chủ. Nền tảng lưu trữ trang có thể đếm lượt truy cập chung. Đổi máy hoặc xóa dữ liệu trình duyệt thì mất, nên hãy tải tệp CSV nếu cần giữ.</p>
+  <section class="dau-trang" aria-labelledby="t-dau">
+    <h1 id="t-dau">Tra giá thực trả giữa các seller</h1>
+    <p class="dan">Gõ tên sản phẩm, nhập giá và voucher bạn thấy ở Shopee, TikTok Shop, Lazada, Tiki. Công cụ tính giá thực trả, xếp từ thấp đến cao và lưu lịch sử giá theo ngày.</p>
+
+    <div class="o-lon">
+      <label class="an" for="ten-bang">Tên sản phẩm cần so giá</label>
+      <input id="ten-bang" type="text" maxlength="80" list="ds-ten" autocomplete="off" placeholder="Gõ tên sản phẩm bạn muốn so giá">
+      <datalist id="ds-ten"></datalist>
+      <button type="button" id="bat-dau">Bắt đầu so giá</button>
+    </div>
+    <div class="tuy-chon">
+      <label class="vien-sang">Số lượng mua <input id="so-luong" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric"></label>
+      <label class="vien-sang"><input id="co-vip" type="checkbox"> Tôi có tài khoản VIP, tính voucher VIP</label>
+    </div>
+    <p class="goi-y">Lịch sử giá được lưu theo tên sản phẩm này, nên mỗi lần cập nhật hãy dùng cùng một tên.</p>
+
+    <ol class="buoc" aria-label="Ba bước">
+      <li><b>1</b> Gõ tên sản phẩm</li>
+      <li><b>2</b> Nhập giá và voucher từng seller</li>
+      <li><b>3</b> Xem thứ hạng giá thực trả</li>
+    </ol>
+
+    <div class="luu-y">
+      <p><strong>Bản thử.</strong> Công cụ không tự lấy giá từ sàn, bạn nhập số đang thấy trên trang. Công cụ độc lập, không thuộc các sàn.</p>
+      <p>Giá, voucher và lịch sử bạn nhập chỉ nằm trong trình duyệt trên máy này, không gửi lên máy chủ. Nền tảng lưu trữ trang có thể đếm lượt truy cập chung. Đổi máy hoặc xóa dữ liệu trình duyệt thì mất, nên hãy tải tệp CSV nếu cần giữ.</p>
+    </div>
+    <noscript><div class="canh-bao">Công cụ cần bật JavaScript trong trình duyệt.</div></noscript>
+  </section>
+
+  <div class="bo-cuc">
+    <section class="khoi" aria-labelledby="t-seller">
+      <h2 id="t-seller">1. Seller và voucher</h2>
+      <p>Mỗi seller một khung. Voucher nào không thấy trên trang thì chọn "Không có", chưa rõ thì chọn "Chưa xác định", công cụ không đoán giá trị.</p>
+      <div id="danh-sach"></div>
+      <div class="nut">
+        <button type="button" class="chinh" id="them-dong">Thêm seller</button>
+        <button type="button" id="nap-mau">Nạp dữ liệu mẫu để thử</button>
+        <button type="button" id="xoa-het">Xóa hết các khung</button>
+      </div>
+    </section>
+
+    <div class="cot-kq">
+      <section class="bang-kq" aria-labelledby="t-ket-qua">
+        <h2 id="t-ket-qua">2. Kết quả, giá thực trả từ thấp đến cao</h2>
+        <div id="ket-qua"></div>
+        <p class="ket-luan" id="ket-luan" aria-live="polite"></p>
+        <div class="nut">
+          <button type="button" class="chinh" id="luu-lan">Lưu lần cập nhật này vào lịch sử</button>
+          <button type="button" id="tai-ket-qua">Tải kết quả (CSV)</button>
+        </div>
+        <p class="thong-bao" id="thong-bao" role="status"></p>
+        <div class="canh-bao" id="canh-bao-luu" hidden>Trình duyệt không cho lưu dữ liệu ở đây (có thể đang ở chế độ ẩn danh). Bạn vẫn tính được và tải CSV, nhưng lịch sử sẽ mất khi đóng trang.</div>
+      </section>
+    </div>
   </div>
-  <noscript><div class="canh-bao">Công cụ cần bật JavaScript trong trình duyệt.</div></noscript>
 
-  <section class="khoi" aria-labelledby="t-thong-tin">
-    <h2 id="t-thong-tin">1. Sản phẩm cần so giá</h2>
-    <div class="hang">
-      <label class="truong rong">Tên bảng theo dõi (lịch sử giá lưu theo tên này)
-        <input id="ten-bang" type="text" maxlength="80" list="ds-ten" placeholder="Ví dụ: Tên sản phẩm hoặc từ khóa">
-        <datalist id="ds-ten"></datalist>
-      </label>
-      <label class="truong vua">Số lượng mua
-        <input id="so-luong" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric">
-      </label>
-      <label class="truong tich"><input id="co-vip" type="checkbox"> Tôi có tài khoản VIP, tính voucher VIP</label>
-    </div>
-  </section>
-
-  <section class="khoi" aria-labelledby="t-seller">
-    <h2 id="t-seller">2. Seller và voucher</h2>
-    <p>Mỗi seller một khung. Voucher nào không thấy trên trang thì chọn "Không có", chưa rõ thì chọn "Chưa xác định", công cụ không đoán giá trị.</p>
-    <div id="danh-sach"></div>
-    <div class="nut">
-      <button type="button" class="chinh" id="them-dong">Thêm seller</button>
-      <button type="button" id="nap-mau">Nạp dữ liệu mẫu để thử</button>
-      <button type="button" id="xoa-het">Xóa hết các khung</button>
-    </div>
-  </section>
-
-  <section class="khoi" aria-labelledby="t-ket-qua">
-    <h2 id="t-ket-qua">3. Kết quả, giá thực trả từ thấp đến cao</h2>
-    <div class="cuon"><table>
-      <thead><tr>
-        <th>Hạng</th><th>Ngày cập nhật</th><th>Sàn</th><th>Seller</th>
-        <th class="so">Giá niêm yết</th><th>Voucher shop</th><th>Voucher sàn</th><th>Voucher VIP</th>
-        <th class="so">Giá thực trả</th><th>Link</th>
-      </tr></thead>
-      <tbody id="ket-qua"></tbody>
-    </table></div>
-    <p class="ket-luan" id="ket-luan" aria-live="polite"></p>
-    <div class="nut">
-      <button type="button" class="chinh" id="luu-lan">Lưu lần cập nhật này vào lịch sử</button>
-      <button type="button" id="tai-ket-qua">Tải kết quả (CSV)</button>
-    </div>
-    <p class="thong-bao" id="thong-bao" role="status"></p>
-    <div class="canh-bao" id="canh-bao-luu" hidden>Trình duyệt không cho lưu dữ liệu ở đây (có thể đang ở chế độ ẩn danh). Bạn vẫn tính được và tải CSV, nhưng lịch sử sẽ mất khi đóng trang.</div>
-  </section>
-
-  <section class="khoi" aria-labelledby="t-lich-su">
-    <h2 id="t-lich-su">4. Lịch sử giá</h2>
+  <section class="khoi khoi-ls" aria-labelledby="t-lich-su">
+    <h2 id="t-lich-su">3. Lịch sử giá</h2>
     <p>Mỗi lần bấm lưu thêm các dòng mới với ngày giờ hiện tại, không ghi đè dòng cũ. Cột thay đổi so giá thực trả mỗi sản phẩm với lần lưu trước của cùng seller.</p>
     <div class="hang">
-      <label class="truong rong">Bảng theo dõi
+      <label class="truong rong">Sản phẩm đang theo dõi
         <select id="chon-bang"></select>
       </label>
       <button type="button" id="tai-lich-su">Tải lịch sử (CSV)</button>
-      <button type="button" id="xoa-lich-su">Xóa lịch sử của bảng này</button>
+      <button type="button" id="xoa-lich-su">Xóa lịch sử của sản phẩm này</button>
     </div>
     <div class="cuon"><table>
       <thead><tr>
@@ -186,14 +243,14 @@
     </table></div>
   </section>
 
-  <details>
+  <details class="cach">
     <summary>Cách tính và giới hạn</summary>
     <ul>
       <li>Giá thực trả = giá niêm yết x số lượng, trừ voucher shop, voucher sàn và voucher VIP (nếu bạn xác nhận có tài khoản VIP).</li>
       <li>Mỗi voucher được tính trên giá trị đơn theo giá niêm yết. Voucher có đơn tối thiểu mà đơn chưa đủ thì không tính. Voucher giảm theo % bị giới hạn bởi mức giảm tối đa bạn nhập.</li>
-      <li>Voucher chọn "Chưa xác định", hoặc voucher VIP khi chưa xác nhận tài khoản VIP, được tính bằng 0 và ghi rõ trong bảng, công cụ không ước lượng.</li>
+      <li>Voucher chọn "Chưa xác định", hoặc voucher VIP khi chưa xác nhận tài khoản VIP, được tính bằng 0 và ghi rõ trong kết quả, công cụ không ước lượng.</li>
       <li>Chưa có phí vận chuyển và voucher vận chuyển. Sàn có thể áp voucher theo thứ tự khác nên số cuối cùng có thể lệch, hãy đối chiếu ở bước thanh toán.</li>
-      <li>Ngày giờ lấy theo đồng hồ trình duyệt của bạn. Giá và voucher trên sàn thay đổi liên tục, bảng chỉ đúng tại lúc bạn nhập.</li>
+      <li>Ngày giờ lấy theo đồng hồ trình duyệt của bạn. Giá và voucher trên sàn thay đổi liên tục, kết quả chỉ đúng tại lúc bạn nhập.</li>
     </ul>
   </details>
 </main>
@@ -442,6 +499,10 @@
     return fs;
   }
 
+  function coVoucher(d) {
+    return d.vShop.loai !== 'khong' || d.vSan.loai !== 'khong' || d.vVip.loai !== 'khong';
+  }
+
   function veThe(d, i) {
     var xoa = tao('button', { type: 'button', 'class': 'nho', text: 'Xóa khung này' });
     xoa.addEventListener('click', function () {
@@ -460,16 +521,19 @@
       truong('Giá niêm yết (đ)', oSo(d.gia, function (x) { d.gia = x; tinhLai(); })),
       truong('Link sản phẩm (không bắt buộc)', oChu(d.link, 500, function (x) { d.link = x; tinhLai(); }, 'url'))
     ]);
-    var ba = tao('div', { 'class': 'ba-cot' }, [
-      veVoucher('Voucher shop', d.vShop),
-      veVoucher('Voucher sàn', d.vSan),
-      veVoucher('Voucher VIP', d.vVip)
+    var vc = tao('details', { 'class': 'vc' }, [
+      tao('summary', { text: 'Voucher shop, sàn, VIP' }),
+      tao('div', { 'class': 'ba-cot' }, [
+        veVoucher('Voucher shop', d.vShop),
+        veVoucher('Voucher sàn', d.vSan),
+        veVoucher('Voucher VIP', d.vVip)
+      ])
     ]);
-    var the = tao('section', { 'class': 'the', 'aria-label': 'Seller ' + (i + 1) }, [
+    if (coVoucher(d)) { vc.setAttribute('open', ''); }
+    return tao('section', { 'class': 'the', 'aria-label': 'Seller ' + (i + 1) }, [
       tao('div', { 'class': 'the-dau' }, [tao('h3', { text: 'Seller ' + (i + 1) }), xoa]),
-      luoi, ba
+      luoi, vc
     ]);
-    return the;
   }
 
   function veDanhSach() {
@@ -504,8 +568,50 @@
     tbody.appendChild(tao('tr', null, [td]));
   }
 
-  /* ---------- Kết quả ---------- */
+  /* ---------- Kết quả: thẻ xếp hạng ---------- */
   var ketQua = [];
+
+  function chenhLech(kq, i) {
+    if (kq.length < 2) { return ''; }
+    if (i === 0) {
+      var hon = kq[1].k.thuc - kq[0].k.thuc;
+      return hon > 0 ? 'Thấp hơn seller đứng sau ' + tien(hon) : 'Bằng giá seller đứng sau';
+    }
+    var them = kq[i].k.thuc - kq[0].k.thuc;
+    return them > 0 ? 'Cao hơn giá rẻ nhất ' + tien(them) : 'Bằng giá rẻ nhất';
+  }
+
+  function theKetQua(x, i, kq, sl, hom) {
+    var re = i === 0 && kq.length > 1;
+    var dau = tao('div', { 'class': 'kq-dau' }, [
+      tao('span', { 'class': 'hang-so', text: String(i + 1) }),
+      tao('div', null, [
+        tao('div', { 'class': 'kq-ten', text: x.ten }),
+        tao('div', { 'class': 'kq-san', text: x.d.nenTang })
+      ])
+    ]);
+    if (re) { dau.appendChild(tao('span', { 'class': 'nhan', text: 'Rẻ nhất' })); }
+    var gia = tao('div', { 'class': 'kq-gia' }, [tao('span', { 'class': 'kq-gia-so', text: tien(x.k.thuc) })]);
+    if (sl > 1) { gia.appendChild(tao('span', { 'class': 'phu', text: 'mỗi sản phẩm: ' + tien(x.k.motSp) })); }
+    var con = [dau, gia];
+    var ch = chenhLech(kq, i);
+    if (ch) { con.push(tao('p', { 'class': 'kq-chenh', text: ch })); }
+    con.push(tao('dl', null, [
+      tao('dt', { text: 'Giá niêm yết' }),
+      tao('dd', { 'class': 'd-niem-yet', text: tien(so(x.d.gia)) + (sl > 1 ? ' x ' + sl : '') }),
+      tao('dt', { text: 'Voucher shop' }),
+      tao('dd', { 'class': 'd-shop', text: chuVoucher(x.k.shop.giam, x.k.shop.tt) }),
+      tao('dt', { text: 'Voucher sàn' }),
+      tao('dd', { 'class': 'd-san', text: chuVoucher(x.k.san.giam, x.k.san.tt) }),
+      tao('dt', { text: 'Voucher VIP' }),
+      tao('dd', { 'class': 'd-vip', text: chuVoucher(x.k.vip.giam, x.k.vip.tt) })
+    ]));
+    var chan = tao('div', { 'class': 'kq-chan' }, [tao('span', { text: 'Cập nhật ' + hom })]);
+    var h = linkAnToan(x.d.link);
+    if (h) { chan.appendChild(tao('a', { href: h, target: '_blank', rel: 'noopener noreferrer nofollow', text: 'Mở trang sản phẩm' })); }
+    con.push(chan);
+    return tao('article', { 'class': 'kq' + (i === 0 ? ' kq-re' : '') }, con);
+  }
 
   function tinhLai() {
     ghiKho();
@@ -517,24 +623,13 @@
     });
     kq.sort(function (a, b) { return a.k.thuc - b.k.thuc; });
     ketQua = kq;
-    var tb = $('ket-qua');
-    xoaCon(tb);
-    if (kq.length === 0) { dongTrong(tb, 10, 'Chưa có seller nào có giá niêm yết. Nhập giá ở mục 2 hoặc bấm "Nạp dữ liệu mẫu để thử".'); }
+    var goc = $('ket-qua');
+    xoaCon(goc);
+    if (kq.length === 0) {
+      goc.appendChild(tao('p', { 'class': 'kq-trong', text: 'Chưa có seller nào có giá niêm yết. Nhập giá ở mục 1 hoặc bấm "Nạp dữ liệu mẫu để thử".' }));
+    }
     var hom = ngayGio(Date.now(), false);
-    kq.forEach(function (x, i) {
-      var tr = tao('tr', i === 0 && kq.length > 1 ? { 'class': 're' } : null);
-      tr.appendChild(oBang(String(i + 1)));
-      tr.appendChild(oBang(hom));
-      tr.appendChild(oBang(x.d.nenTang));
-      tr.appendChild(oBang(x.ten));
-      tr.appendChild(oTien(so(x.d.gia), sl > 1 ? 'x ' + sl : ''));
-      tr.appendChild(oVoucher(x.k.shop.giam, x.k.shop.tt));
-      tr.appendChild(oVoucher(x.k.san.giam, x.k.san.tt));
-      tr.appendChild(oVoucher(x.k.vip.giam, x.k.vip.tt));
-      tr.appendChild(oTien(x.k.thuc, sl > 1 ? 'mỗi sản phẩm: ' + tien(x.k.motSp) : ''));
-      tr.appendChild(oLink(x.d.link));
-      tb.appendChild(tr);
-    });
+    kq.forEach(function (x, i) { goc.appendChild(theKetQua(x, i, kq, sl, hom)); });
     $('ket-luan').textContent = ketLuan(kq, chuaGia, sl);
   }
 
@@ -625,7 +720,7 @@
     xoaCon(tb);
     var rows = dongCuaBang();
     if (rows.length === 0) {
-      dongTrong(tb, 10, 'Chưa có dòng lịch sử. Bấm "Lưu lần cập nhật này vào lịch sử" ở mục 3.');
+      dongTrong(tb, 10, 'Chưa có dòng lịch sử. Bấm "Lưu lần cập nhật này vào lịch sử" ở mục 2.');
       return;
     }
     var thay = thayDoi(rows);
@@ -673,11 +768,11 @@
     lichSu = lichSu.concat(them);
     ghiKho();
     veLichSu(ten);
-    var tom = 'Đã lưu ' + them.length + ' dòng vào bảng "' + ten + '" lúc ' + ngayGio(t, true) + '.';
+    var tom = 'Đã lưu ' + them.length + ' dòng cho "' + ten + '" lúc ' + ngayGio(t, true) + '.';
     if (giam + tang + dong > 0) {
       tom += ' So với lần trước: ' + giam + ' giảm giá, ' + tang + ' tăng giá, ' + dong + ' không đổi' + (moi ? ', ' + moi + ' seller mới.' : '.');
     } else {
-      tom += ' Đây là lần đầu của bảng này.';
+      tom += ' Đây là lần đầu của sản phẩm này.';
     }
     thongBao(tom);
   }
@@ -739,7 +834,7 @@
 
   function taiLichSu() {
     var rows = dongCuaBang();
-    if (rows.length === 0) { thongBao('Bảng này chưa có lịch sử để tải.'); return; }
+    if (rows.length === 0) { thongBao('Sản phẩm này chưa có lịch sử để tải.'); return; }
     var thay = thayDoi(rows);
     var ten = $('chon-bang').value;
     var dong = rows.slice().sort(function (a, b) { return a.t - b.t || a.thuc - b.thuc; }).map(function (x) {
@@ -769,15 +864,26 @@
     $('co-vip').checked = nhap.coVip;
   }
 
+  function batDau() {
+    var khung = document.querySelector('#danh-sach .the');
+    var o = document.querySelector('#danh-sach .the .luoi label:nth-child(3) input');
+    if (!khung || !o) { return; }
+    var giam = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    khung.scrollIntoView({ behavior: giam ? 'auto' : 'smooth', block: 'start' });
+    o.focus({ preventScroll: true });
+  }
+
   function khoiDong() {
     docKho();
     if (nhap.dong.length === 0) { nhap.dong = [dongMoi(), dongMoi()]; }
     ganNhapVaoO();
     $('ten-bang').addEventListener('input', function () { nhap.ten = $('ten-bang').value; ghiKho(); });
+    $('ten-bang').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); batDau(); } });
+    $('bat-dau').addEventListener('click', batDau);
     $('so-luong').addEventListener('input', function () { nhap.soLuong = $('so-luong').value; tinhLai(); });
     $('co-vip').addEventListener('change', function () { nhap.coVip = $('co-vip').checked; tinhLai(); });
     $('them-dong').addEventListener('click', function () {
-      if (nhap.dong.length >= 50) { thongBao('Tối đa 50 seller trong một bảng.'); return; }
+      if (nhap.dong.length >= 50) { thongBao('Tối đa 50 seller trong một lần so giá.'); return; }
       nhap.dong.push(dongMoi());
       veDanhSach();
       tinhLai();
@@ -796,11 +902,11 @@
     $('xoa-lich-su').addEventListener('click', function () {
       var ten = $('chon-bang').value;
       if (!ten) { thongBao('Chưa có lịch sử để xóa.'); return; }
-      if (!window.confirm('Xóa toàn bộ lịch sử của bảng "' + ten + '" trên máy này? Không khôi phục được.')) { return; }
+      if (!window.confirm('Xóa toàn bộ lịch sử của "' + ten + '" trên máy này? Không khôi phục được.')) { return; }
       lichSu = lichSu.filter(function (x) { return x.ten !== ten; });
       ghiKho();
       veLichSu('');
-      thongBao('Đã xóa lịch sử của bảng "' + ten + '".');
+      thongBao('Đã xóa lịch sử của "' + ten + '".');
     });
     veDanhSach();
     tinhLai();
