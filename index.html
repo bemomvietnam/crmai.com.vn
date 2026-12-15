@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b1b3e2">
 <title>CRMAI: phần mềm quản lý bán hàng có trợ lý AI</title>
 <meta name="description" content="CRM quản lý khách hàng, đơn bán lẻ và bán buôn, kho, công nợ, đội bán hàng và báo cáo. Trợ lý AI soạn nháp đang được hoàn thiện.">
 <link rel="canonical" href="https://crmai.com.vn/">
@@ -12,15 +13,16 @@
 <meta property="og:title" content="CRMAI: phần mềm quản lý bán hàng có trợ lý AI">
 <meta property="og:description" content="Khách hàng, đơn hàng, kho, công nợ, đội bán hàng và báo cáo trong một nơi.">
 <style>
-  /* Màu lấy từ logo và giao diện CRM */
+  /* Màu lấy từ logo và giao diện CRM: nền tím chuyển sắc giống thanh menu CRM */
   :root {
     --navy: #212a51;
     --tim: #443cba;
     --tim-logo: #5f58c9;
     --tim-nhat: #e9def6;
     --nen: #f4f3fb;
-    --vien: #d5d9ec;
-    --phu: #596077;
+    --nen-tim: linear-gradient(180deg, #a5c1e9 0%, #b1b3e2 55%, #c4afdd 100%);
+    --vien: rgba(32, 41, 81, .2);
+    --phu: #2f3764;
     --xanh: #358bdf;
   }
   * { box-sizing: border-box; }
@@ -28,29 +30,30 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
-    background: #fff;
+    min-height: 100vh;
+    background-color: #b1b3e2;
+    background-image: var(--nen-tim);
     color: var(--navy);
     font: 17px/1.6 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   }
   a { color: var(--tim); }
-  a:focus-visible { outline: 3px solid var(--xanh); outline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
   h1, h2, h3 { line-height: 1.22; margin: 0; }
   p { margin: 0; }
   .khung { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
   header .khung { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
   .hieu { font-size: 24px; font-weight: 800; text-decoration: none; color: var(--navy); }
-  .hieu span { color: var(--tim-logo); }
+  .hieu span { color: var(--tim); }
   nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; }
   nav a { color: var(--navy); text-decoration: none; }
   nav a:hover { color: var(--tim); text-decoration: underline; }
 
-  .mo-dau { background: var(--nen); }
   .mo-dau .khung { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
   h1 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; letter-spacing: -.015em; }
   .dan { margin-top: 20px; font-size: 19px; color: var(--phu); max-width: 34em; }
   .nut { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-  .nut a { padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 2px solid var(--tim); }
+  .nut a { padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 2px solid var(--tim); background: rgba(255, 255, 255, .7); }
   .nut .chinh { background: var(--tim); color: #fff; }
 
   /* Ví dụ minh họa luồng: tin khách, nháp AI, người duyệt */
@@ -68,7 +71,7 @@
   .vach { height: 10px; border-radius: 5px; margin-bottom: 22px; }
   .vach.da { background: var(--tim); }
   .vach.dang { background: repeating-linear-gradient(115deg, var(--xanh) 0 14px, #cfe4f8 14px 24px); }
-  .vach.se { background: repeating-linear-gradient(90deg, var(--tim-logo) 0 18px, transparent 18px 30px); opacity: .7; }
+  .vach.se { background: repeating-linear-gradient(90deg, var(--tim) 0 18px, transparent 18px 30px); }
   h2 { font-size: clamp(25px, 3vw, 32px); }
   .chang > p { margin-top: 8px; color: var(--phu); max-width: 44em; }
 
@@ -77,14 +80,14 @@
   h3 { font-size: 19px; }
   ul { margin: 10px 0 0; padding-left: 20px; }
   li { margin: 6px 0; }
-  li::marker { color: var(--tim-logo); }
+  li::marker { color: var(--tim); }
 
   dl { margin: 26px 0 0; }
   dl > div { display: grid; grid-template-columns: 260px 1fr; gap: 8px 32px; padding: 15px 0; border-top: 1px solid var(--vien); }
   dt { font-weight: 700; }
   dd { margin: 0; color: var(--phu); }
 
-  .lien-he { margin-top: 64px; background: var(--navy); color: #fff; }
+  .lien-he { margin-top: 64px; background: var(--tim); color: #fff; }
   .lien-he .khung { padding-top: 52px; padding-bottom: 52px; }
   .lien-he p { margin-top: 10px; color: #d7dbf3; max-width: 40em; }
   .lien-he a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
