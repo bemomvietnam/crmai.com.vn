@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRMAI: phần mềm quản lý bán hàng có trợ lý AI</title>
+<meta name="description" content="CRM quản lý khách hàng, đơn bán lẻ và bán buôn, kho, công nợ, đội bán hàng và báo cáo. Trợ lý AI soạn nháp đang được hoàn thiện.">
+<link rel="canonical" href="https://crmai.com.vn/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://crmai.com.vn/">
+<meta property="og:title" content="CRMAI: phần mềm quản lý bán hàng có trợ lý AI">
+<meta property="og:description" content="Khách hàng, đơn hàng, kho, công nợ, đội bán hàng và báo cáo trong một nơi.">
+<style>
+  /* Màu lấy từ logo và giao diện CRM */
+  :root {
+    --navy: #212a51;
+    --tim: #443cba;
+    --tim-logo: #5f58c9;
+    --tim-nhat: #e9def6;
+    --nen: #f4f3fb;
+    --vien: #d5d9ec;
+    --phu: #596077;
+    --xanh: #358bdf;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--navy);
+    font: 17px/1.6 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  a { color: var(--tim); }
+  a:focus-visible { outline: 3px solid var(--xanh); outline-offset: 3px; }
+  h1, h2, h3 { line-height: 1.22; margin: 0; }
+  p { margin: 0; }
+  .khung { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header .khung { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+  .hieu { font-size: 24px; font-weight: 800; text-decoration: none; color: var(--navy); }
+  .hieu span { color: var(--tim-logo); }
+  nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; }
+  nav a { color: var(--navy); text-decoration: none; }
+  nav a:hover { color: var(--tim); text-decoration: underline; }
+
+  .mo-dau { background: var(--nen); }
+  .mo-dau .khung { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+  h1 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; letter-spacing: -.015em; }
+  .dan { margin-top: 20px; font-size: 19px; color: var(--phu); max-width: 34em; }
+  .nut { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+  .nut a { padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 2px solid var(--tim); }
+  .nut .chinh { background: var(--tim); color: #fff; }
+
+  /* Ví dụ minh họa luồng: tin khách, nháp AI, người duyệt */
+  figure { margin: 0; }
+  .tin { background: #fff; border: 1px solid var(--vien); border-radius: 16px 16px 16px 4px; padding: 14px 18px; max-width: 88%; }
+  .nhap { margin: 14px 0 0 auto; max-width: 92%; background: var(--tim-nhat); border-radius: 16px 16px 4px 16px; padding: 14px 18px; }
+  .ai { display: block; font-size: 14px; color: var(--tim); font-weight: 600; margin-bottom: 4px; }
+  .duyet { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; font-size: 14px; font-weight: 600; }
+  .duyet span { border: 1px solid var(--tim); border-radius: 8px; padding: 4px 14px; background: #fff; color: var(--tim); }
+  .duyet span:last-child { background: var(--tim); color: #fff; }
+  figcaption { margin-top: 12px; font-size: 14px; color: var(--phu); text-align: right; }
+
+  /* Ba chặng: nét liền là đã có, nét sọc là đang làm, nét đứt là sẽ có */
+  .chang { padding-top: 56px; padding-bottom: 8px; scroll-margin-top: 12px; }
+  .vach { height: 10px; border-radius: 5px; margin-bottom: 22px; }
+  .vach.da { background: var(--tim); }
+  .vach.dang { background: repeating-linear-gradient(115deg, var(--xanh) 0 14px, #cfe4f8 14px 24px); }
+  .vach.se { background: repeating-linear-gradient(90deg, var(--tim-logo) 0 18px, transparent 18px 30px); opacity: .7; }
+  h2 { font-size: clamp(25px, 3vw, 32px); }
+  .chang > p { margin-top: 8px; color: var(--phu); max-width: 44em; }
+
+  .nhom { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; margin-top: 18px; }
+  .nhom > div { border-top: 1px solid var(--vien); padding: 20px 0; }
+  h3 { font-size: 19px; }
+  ul { margin: 10px 0 0; padding-left: 20px; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--tim-logo); }
+
+  dl { margin: 26px 0 0; }
+  dl > div { display: grid; grid-template-columns: 260px 1fr; gap: 8px 32px; padding: 15px 0; border-top: 1px solid var(--vien); }
+  dt { font-weight: 700; }
+  dd { margin: 0; color: var(--phu); }
+
+  .san-pham { margin-top: 64px; background: var(--nen); }
+  .san-pham .khung { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: center; padding-top: 52px; padding-bottom: 52px; }
+  .san-pham img { width: 100%; max-width: 360px; height: auto; }
+  .san-pham p { margin-top: 12px; color: var(--phu); }
+
+  .lien-he { background: var(--navy); color: #fff; }
+  .lien-he .khung { padding-top: 52px; padding-bottom: 52px; }
+  .lien-he p { margin-top: 10px; color: #d7dbf3; max-width: 40em; }
+  footer .khung { padding-top: 20px; padding-bottom: 28px; font-size: 14px; color: var(--phu); }
+
+  @media (max-width: 800px) {
+    .mo-dau .khung, .san-pham .khung, .nhom { grid-template-columns: 1fr; }
+    .mo-dau .khung { gap: 32px; padding-top: 40px; padding-bottom: 40px; }
+    dl > div { grid-template-columns: 1fr; }
+    .khung { padding-left: 18px; padding-right: 18px; }
+    .chang { padding-top: 44px; }
+    nav { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="khung">
+    <a class="hieu" href="/">CRM<span>AI</span></a>
+    <nav aria-label="Mục lục trang">
+      <a href="#da-co">Đã có</a>
+      <a href="#dang-lam">Đang hoàn thiện</a>
+      <a href="#se-co">Sẽ cung cấp</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="mo-dau">
+    <div class="khung">
+      <div>
+        <h1>Quản lý bán hàng gọn một nơi, có trợ lý AI phụ việc</h1>
+        <p class="dan">CRMAI làm phần mềm cho cửa hàng, đại lý và nhà phân phối: khách hàng, đơn bán lẻ và bán buôn, kho, công nợ, đội bán hàng và báo cáo.</p>
+        <div class="nut">
+          <a class="chinh" href="#da-co">Xem dịch vụ</a>
+          <a href="#lien-he">Liên hệ</a>
+        </div>
+      </div>
+      <figure aria-label="Ví dụ minh họa trợ lý AI soạn nháp trả lời khách">
+        <div class="tin">Shop ơi, bỉm size M còn hàng không?</div>
+        <div class="nhap">
+          <span class="ai">Trợ lý AI soạn nháp</span>
+          Dạ shop còn size M ạ. Bé nhà mình đang nặng bao nhiêu kg để em tư vấn đúng size cho mẹ?
+          <div class="duyet" aria-hidden="true"><span>Sửa</span><span>Duyệt</span></div>
+        </div>
+        <figcaption>Ví dụ minh họa. Trợ lý AI đang được hoàn thiện, người bán duyệt rồi tin mới được dùng.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="khung chang" id="da-co">
+    <div class="vach da" aria-hidden="true"></div>
+    <h2>Dịch vụ đã có</h2>
+    <p>Phần mềm CRM chạy trên máy tính và điện thoại, chia quyền theo vai trò của từng nhân viên.</p>
+    <div class="nhom">
+      <div>
+        <h3>Khách hàng và đơn hàng</h3>
+        <ul>
+          <li>Hồ sơ khách, chống trùng, lịch sử mua</li>
+          <li>Đơn bán lẻ, đơn bán buôn cho đại lý và nhà phân phối</li>
+          <li>Khuyến mãi, combo, in đơn</li>
+          <li>Đối soát tiền thu hộ (COD)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kho và hàng hóa</h3>
+        <ul>
+          <li>Nhiều kho, chuyển hàng giữa chi nhánh</li>
+          <li>Nhập hàng từ hóa đơn nhà cung cấp</li>
+          <li>Hạn sử dụng, mức tồn tối thiểu</li>
+          <li>Nhập sản phẩm từ tệp Excel</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Đội ngũ và chăm sóc</h3>
+        <ul>
+          <li>Địa bàn bán hàng và điểm check-in ngoài thị trường</li>
+          <li>Việc cần làm, nhắc mua lại</li>
+          <li>Phiếu khiếu nại có người xử lý và hạn</li>
+          <li>Chấm công, ca làm việc</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tiền và báo cáo</h3>
+        <ul>
+          <li>Công nợ và hạn mức nợ theo khách</li>
+          <li>Thu tiền, chi phí, sổ quỹ</li>
+          <li>Báo cáo doanh thu, lãi lỗ, tồn kho theo chi nhánh</li>
+          <li>Nhật ký thao tác của nhân viên</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="khung chang" id="dang-lam">
+    <div class="vach dang" aria-hidden="true"></div>
+    <h2>Đang hoàn thiện</h2>
+    <p>Các phần này đang được làm và thử. Phần kết nối nền tảng còn cần chính nền tảng đó xét duyệt nên chưa hẹn ngày.</p>
+    <dl>
+      <div><dt>Trợ lý AI</dt><dd>Soạn nháp câu trả lời khách dựa trên kiến thức của cửa hàng, nhân viên duyệt trước khi dùng.</dd></div>
+      <div><dt>Google</dt><dd>Đọc số liệu Google Ads, Google Analytics và Search Console của chính bạn để xem trong CRM.</dd></div>
+      <div><dt>Facebook</dt><dd>Số liệu quảng cáo Meta và chốt đơn từ bình luận trong phiên live.</dd></div>
+      <div><dt>TikTok, Shopee</dt><dd>Kết nối gian hàng và tài khoản quảng cáo, đưa đơn và số liệu về một nơi.</dd></div>
+      <div><dt>Website bán hàng</dt><dd>Lấy đơn từ website WooCommerce.</dd></div>
+      <div><dt>Hóa đơn điện tử</dt><dd>Phát hành hóa đơn theo đơn hàng qua nhà cung cấp hóa đơn bạn đang dùng.</dd></div>
+    </dl>
+  </section>
+
+  <section class="khung chang" id="se-co">
+    <div class="vach se" aria-hidden="true"></div>
+    <h2>Sẽ cung cấp</h2>
+    <p>Những việc nằm trong kế hoạch, chưa dùng được hôm nay.</p>
+    <dl>
+      <div><dt>Gói thuê bao</dt><dd>Đăng ký dùng theo gói, mỗi doanh nghiệp một kho dữ liệu riêng.</dd></div>
+      <div><dt>Bộ cài tại chỗ</dt><dd>Cài CRM trên máy của doanh nghiệp, dữ liệu nằm trong tay bạn.</dd></div>
+      <div><dt>Ứng dụng điện thoại</dt><dd>Cài lên màn hình chính để nhân viên thị trường dùng nhanh hơn.</dd></div>
+      <div><dt>Chăm sóc khách tự động</dt><dd>Gửi tin nhắc qua Zalo, Messenger theo lịch, chỉ cho khách đã đồng ý nhận tin.</dd></div>
+      <div><dt>Hợp đồng đại lý</dt><dd>Ký số hợp đồng nhà phân phối, cộng dồn doanh số và quyết toán thưởng.</dd></div>
+    </dl>
+  </section>
+
+  <section class="san-pham">
+    <div class="khung">
+      <img src="logo-crm-me-va-be.png" width="599" height="146" alt="CRM Mẹ &amp; Bé, hệ thống AI hỗ trợ bán hàng">
+      <div>
+        <h2>Bản đầu tiên: CRM Mẹ &amp; Bé</h2>
+        <p>Dành cho người bán hàng mẹ và bé (bỉm, sữa, đồ ăn dặm). Ngoài phần quản lý chung còn có hồ sơ bé (tuổi, cân nặng, sản phẩm đã mua) để tư vấn và nhắc mua lại.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lien-he" id="lien-he">
+    <div class="khung">
+      <h2>Liên hệ</h2>
+      <!-- Điền email, số Zalo và đơn vị vận hành vào đoạn dưới trước khi công bố trang. -->
+      <p>Thông tin liên hệ đang được cập nhật.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="khung">CRMAI.com.vn</div>
+</footer>
+
+</body>
+</html>

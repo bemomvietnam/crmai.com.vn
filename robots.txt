@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://crmai.com.vn/sitemap.xml
