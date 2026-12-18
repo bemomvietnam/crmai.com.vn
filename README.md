@@ -15,7 +15,7 @@ Trang chủ tĩnh giới thiệu dịch vụ CRMAI. Không cần build: mở `in
 - Đã kiểm 15/12/2026: 45 phép thử trong Chrome đạt trên bản chạy thật (tính voucher, % có trần, đơn tối thiểu, VIP, số lượng, lịch sử không ghi đè, CSV, chống chèn mã, giao diện máy tính và điện thoại).
 
 ## Trang chính sách và trang 404 (19/12/2026)
-- `/chinh-sach-bao-mat/` và `/dieu-khoan/`: hai trang tĩnh song ngữ Việt và Anh, làm cho app CRMAI trên developers.tiktok.com (Login Kit, quyền user.info.basic; Content Posting API, quyền video.upload, chỉ đưa video vào bản nháp). Chủ duyệt kế hoạch, ghi đơn vị vận hành và dùng email `ceo@crmai.me` ngày 19/12/2026. Nội dung do Minh Tâm soạn, chưa qua luật sư; mốc xóa dữ liệu trong 30 ngày là con số em đề xuất, chờ chủ xác nhận.
+- `/chinh-sach-bao-mat/` và `/dieu-khoan/`: hai trang tĩnh song ngữ Việt và Anh, làm cho app CRMAI trên developers.tiktok.com (Login Kit, quyền user.info.basic; Content Posting API, quyền video.upload, chỉ đưa video vào bản nháp). Chủ duyệt kế hoạch, ghi đơn vị vận hành và dùng email `ceo@crmai.me` ngày 19/12/2026. Nội dung do Minh Tâm soạn, chưa qua luật sư; mốc xóa dữ liệu là 5 ngày làm việc kể từ khi nhận yêu cầu hợp lệ (chủ chốt 19/12/2026 00:42).
 - Nội dung chính sách phải khớp thực tế: nếu gắn thêm công cụ đo lường (GA4, Clarity, Pixel) hoặc đổi cách lưu mã truy cập TikTok thì sửa trang trước khi bật.
 - `404.html`: trang không tìm thấy thật (trả mã 404, noindex). Trước đó Cloudflare Pages trả trang chủ 200 cho mọi đường dẫn không có.
 - Cả ba tệp và `sitemap.xml` phải nằm trong danh sách tệp mỗi lần tải bản mới lên Pages.
