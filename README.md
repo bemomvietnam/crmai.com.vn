@@ -3,7 +3,7 @@
 Trang chủ tĩnh giới thiệu dịch vụ CRMAI. Không cần build: mở `index.html` là xem được.
 
 ## Trước khi công bố
-- Mục Liên hệ hiện chỉ có email `ceo@crmai.me` (chủ chọn 15/12/2026). Số Zalo và đơn vị vận hành chưa đưa, chỉ thêm khi chủ đồng ý.
+- Mục Liên hệ hiện chỉ có email `ceo@crmai.me` (chủ chọn 15/12/2026). Số Zalo chưa đưa. Đơn vị vận hành (Công ty TNHH Thương Mại 3S Group) chỉ ghi ở hai trang chính sách (chủ đồng ý 19/12/2026), chưa ghi ở trang chủ.
 - Đặt trang ở Cloudflare Pages (chủ chọn 15/12/2026), gắn tên miền `crmai.com.vn`.
 - Gắn đo lường và theo dõi lượt bấm liên hệ (liên kết email đã có thuộc tính `data-su-kien="bam-email-lien-he"`).
 
@@ -13,6 +13,12 @@ Trang chủ tĩnh giới thiệu dịch vụ CRMAI. Không cần build: mở `in
 - Chưa tự lấy giá từ sàn (cần máy chủ riêng và tuân thủ điều khoản từng sàn), chưa có phí vận chuyển.
 - Cách đưa lên: kết nối Cloudflare chỉ chạm được API Cloudflare, không tải được từ GitHub, nên nội dung trang được nhúng thẳng vào mã triển khai dưới dạng chuỗi. Vì vậy giữ trang không dùng dấu ngoặc ngược, `${` và dấu gạch chéo ngược. Mã triển khai kiểm sha256 và số byte trước khi tải lên.
 - Đã kiểm 15/12/2026: 45 phép thử trong Chrome đạt trên bản chạy thật (tính voucher, % có trần, đơn tối thiểu, VIP, số lượng, lịch sử không ghi đè, CSV, chống chèn mã, giao diện máy tính và điện thoại).
+
+## Trang chính sách và trang 404 (19/12/2026)
+- `/chinh-sach-bao-mat/` và `/dieu-khoan/`: hai trang tĩnh song ngữ Việt và Anh, làm cho app CRMAI trên developers.tiktok.com (Login Kit, quyền user.info.basic; Content Posting API, quyền video.upload, chỉ đưa video vào bản nháp). Chủ duyệt kế hoạch, ghi đơn vị vận hành và dùng email `ceo@crmai.me` ngày 19/12/2026. Nội dung do Minh Tâm soạn, chưa qua luật sư; mốc xóa dữ liệu trong 30 ngày là con số em đề xuất, chờ chủ xác nhận.
+- Nội dung chính sách phải khớp thực tế: nếu gắn thêm công cụ đo lường (GA4, Clarity, Pixel) hoặc đổi cách lưu mã truy cập TikTok thì sửa trang trước khi bật.
+- `404.html`: trang không tìm thấy thật (trả mã 404, noindex). Trước đó Cloudflare Pages trả trang chủ 200 cho mọi đường dẫn không có.
+- Cả ba tệp và `sitemap.xml` phải nằm trong danh sách tệp mỗi lần tải bản mới lên Pages.
 
 ## Khi sửa nội dung
 Chuyển một mục từ "Đang hoàn thiện" sang "Đã có" chỉ sau khi đã chạy thật trên nền tảng đó.
